@@ -33,7 +33,7 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"/>
 
     <!-- AdsMarket Custom CSS -->
-    <link rel="stylesheet" href="{{ asset('assets/css/adsmarket.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/css/adsmarket.css') . '?v=' . filemtime(public_path('assets/css/adsmarket.css')) }}">
 
     @livewireStyles
     @stack('styles')

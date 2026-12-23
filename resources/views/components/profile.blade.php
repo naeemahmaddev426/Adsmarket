@@ -8,45 +8,60 @@
 <div {{ $attributes->merge(['class' => 'profile-img']) }}>
     <h4 class="mt-2 choose mb-3">REVIEW YOUR DETAILS</h4>
     <div class="inner-profile">
-        <img src="{{ $image }}" width="40px" height="40px" alt="">
-        
+        <img src="{{ $image }}" width="40" height="40" alt="">
+
         @auth
-            <label for="name" class="label-text">
+            <label for="review_name" class="label-text">
                 <span class="label-span">Name</span>
-                <input type="text" class="form-control p-4"
-                    style="width: 100%; box-sizing: border-box; padding: 6px !important;"
-                    value="{{ $name ?: Auth::user()->name }}" >
+                <input
+                    id="review_name"
+                    type="text"
+                    class="form-control"
+                    value="{{ $name ?: Auth::user()->name }}"
+                    autocomplete="name"
+                >
             </label>
         @endauth
     </div>
 
     @auth
-        <label for="phone" class="label-text">
-            <span class="label-span mb-0 mt-3">Mobile Phone Number</span>
-        </label>
-        
-        <div class="input-group input-group-sm rounded border border-1 mb-1">
-            <!-- Conditionally show "+92 |" only for Google users without a phone number -->
-            @if (Auth::user()->google_id && !Auth::user()->phone_no)
-                <span class="input-group-text border-0 pe-0 bg-transparent" id="inputGroup-sizing-sm">+92 |</span>
-                <input type="text" class="form-control border-0 ps-0" name="phone_no" aria-label="Sizing example input"
-                    aria-describedby="inputGroup-sizing-sm" placeholder="Enter your phone number">
-            @else
-                <!-- Show the saved phone number as readonly for all other users -->
-                <input type="text" class="form-control border-0 ps-0" aria-label="Sizing example input"
-                    aria-describedby="inputGroup-sizing-sm" value="{{ Auth::user()->phone_no }}" readonly>
+        <div class="post-ad-profile-phone">
+            <label for="profile-phone" class="label-text">
+                <span class="label-span">Mobile phone number</span>
+            </label>
+
+            <div class="post-ad-phone-input-group">
+                @if (Auth::user()->google_id && !Auth::user()->phone_no)
+                    <span class="post-ad-phone-prefix">+92</span>
+                    <input
+                        id="profile-phone"
+                        type="tel"
+                        name="phone_no"
+                        class="form-control"
+                        inputmode="tel"
+                        autocomplete="tel-national"
+                        value="{{ old('phone_no') }}"
+                        placeholder="3XX XXX XXXX"
+                    >
+                @else
+                    <input
+                        id="profile-phone"
+                        type="tel"
+                        class="form-control"
+                        value="{{ Auth::user()->phone_no }}"
+                        autocomplete="tel"
+                        readonly
+                    >
+                @endif
+            </div>
+
+            @if (!Auth::user()->phone_verified)
+                <div class="post-ad-phone-verify">
+                    <span><i class="bi bi-shield-exclamation me-2" aria-hidden="true"></i>Please verify your phone number.</span>
+                    <button type="button" class="post-ad-phone-verify-button" onclick="openPhoneEditModal()">Verify phone</button>
+                </div>
             @endif
         </div>
-
-        <!-- Conditionally show verification label if phone number is not verified -->
-        @if (!Auth::user()->phone_verified)
-            <label for="phone" class="label-text mt-0 d-flex" onClick="openPhoneEditModal()">
-                <span class="label-span" style="color:red; cursor:pointer">
-                    Please Verify Your Phone Number 
-                    <button type="button" class="post-ad-btn" style="width:45px; height:20px;">Verify</button>
-                </span>
-            </label>
-        @endif
     @endauth
 
     @if ($showPhoneCheckbox)
@@ -69,7 +84,7 @@
                         <input type="text" class="form-control ps-0" name="new_phone" aria-label="Sizing example input"
                                aria-describedby="inputGroup-sizing-sm" value="{{ old('new_phone', $phone ?: Auth::user()->phone_no) }}">
                     </div>
-                    <button type="submit" class="post-ad-btn mt-3 mx-auto" onclick="showVerificationStep(); return false;">Send Code</button>
+                    <button type="submit" class="post-ad-modal-button mt-3 mx-auto" onclick="showVerificationStep(); return false;">Send Code</button>
                 </form>
             </div>
             <div id="step2" class="modal-body  text-center d-none">
@@ -89,7 +104,7 @@
                             @endfor
                         </div>
                     </div>
-                    <button type="submit" class="post-ad-btn mt-3 mx-auto">Verify Code</button>
+                    <button type="submit" class="post-ad-modal-button mt-3 mx-auto">Verify Code</button>
                 </form>
             </div>
         </div>

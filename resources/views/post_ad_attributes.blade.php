@@ -167,7 +167,7 @@
 		style="display: none;"><i class="fas fa-arrow-up"></i></button>
 
 	{{-- Step Indicator --}}
-	<div class="container py-4" style="max-width:900px">
+	<div class="container post-ad-progress">
 		<div class="step-indicator mb-2">
 			<div class="step-item completed">
 				<a href="{{ url('/post_ad') }}" class="text-decoration-none">
@@ -190,35 +190,17 @@
 		</div>
 	</div>
 
-	<div class="container-fluid" id="main-container">
-		<div class="row">
-
-			<div class="col-lg-12 col-12 col-md-12 mx-auto mb-2">
-				<div class="top-bar bg-light pb-2">
-					<div class="logo">
-						<a href="{{ url('/post_ad') }}" class="home-link me-4 text-decoration-none text-dark">
-							<i class="fas fa-arrow-left fa-lg pt-4 ps-2"></i>
-						</a>
-						<a href="{{ url('/') }}">
-							<img src="assets/images/logo.svg" class="lazyload" alt="Logo">
-						</a>
-						@auth
-						<button class="border-0 bg-transparent float-end mt-3">
-							<span>{{ Auth::user()->name }}</span>
-
-						</button>
-						@endauth
-					</div>
-				</div>
+	<div class="container post-ad-page" id="main-container">
+		<div class="post-ad-page-heading">
+			<div>
+				<span class="post-ad-eyebrow"><i class="bi bi-megaphone me-2"></i>STEP 2 OF 4 &middot; YOUR LISTING</span>
+				<h1>Create your ad</h1>
+				<p>Add clear details and photos to help buyers find your item.</p>
 			</div>
-			<div class="row">
-				<div class="  col-md-10 mx-auto">
-					<h4 class="text-center heading-post text-uppercase">POST YOUR AD</h4>
-				</div>
-			</div>
-			<div class="row">
-
-				<div class="col-md-7 col-12 card mx-auto pt-4 pb-4 mb-5" id="main-card-post">
+		</div>
+		<div class="row justify-content-center">
+			<div class="col-12 col-lg-11 col-xl-10">
+				<div class="card post-ad-form-card" id="main-card-post">
 						@if(Session::has('success'))
 						<div class="alert alert-success alert-dismissible fade show" role="alert">
 							{{ Session::get('success') }}
@@ -242,21 +224,20 @@
 						@auth
 						<input type="hidden" name="users_id" value="{{ auth()->user()->id }}">
 						@endauth
-						<div class="row">
-							<div class=" col-md-12  mx-auto">
-								<h4 class="text-left choose text-uppercase py-2 " style="font-size: 20px;">Selected
-									category</h4>
-							</div>
-						</div>
-						<div class="row pb-3">
-							<div class="col-md-9">
-								<div class="bread d-flex">
-									<span class="text-bread">{{$cat}} / {{$sub_cat}} / {{ $sub_cat_type}}
-									</span>
-									<a href="{{ url('/post_ad') }}" class="text-decoration-none text-dark"><button type="button" class=" ms-3 bg-transparent  change-attribute" style="font-size: 14px;">Change</button>
-									</a>
+						<div class="post-ad-category-summary">
+							<div class="post-ad-category-icon"><i class="bi bi-tag-fill"></i></div>
+							<div class="post-ad-category-copy">
+								<span class="post-ad-summary-label">Selected category</span>
+								<div class="post-ad-category-path">
+									{{ $cat }} <i class="bi bi-chevron-right"></i> {{ $sub_cat }}
+									@if($sub_cat_type)
+									<i class="bi bi-chevron-right"></i> {{ $sub_cat_type }}
+									@endif
 								</div>
 							</div>
+							<a href="{{ url('/post_ad') }}" class="post-ad-change-category">
+								<i class="bi bi-pencil me-1"></i>Change
+							</a>
 						</div>
 						<hr>
 						<div class="row">
@@ -1641,9 +1622,12 @@
 									@enderror
 									<x-location_city name="location"  />
 									<hr>
-									<x-profile :image="'assets/images/Profile-Male-PNG.png'" name="review_name" :name="Auth::user()->name" :phone="Auth::user()->phone_no" :showPhoneCheckbox="true" />
+									<x-profile :image="'assets/images/Profile-Male-PNG.png'" :name="Auth::user()->name" :phone="Auth::user()->phone_no" :showPhoneCheckbox="true" />
 									<hr>
-									<x-post_button type="submit" class="post-ad-btn" label="Post Now" />
+									<div class="post-ad-submit-row">
+										<span><i class="bi bi-shield-check me-2"></i>Double-check your details before publishing.</span>
+										<x-post_button type="submit" class="post-ad-btn post-ad-submit-button" label="Post my ad" />
+									</div>
 								</div>
 						</div>
 					</form>

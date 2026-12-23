@@ -13,6 +13,7 @@ services:
     working_dir: /var/www/html
     volumes:
       - .:/var/www/html
+      - adsmarket_vendor:/var/www/html/vendor
       - ./docker/php/php.ini:/usr/local/etc/php/conf.d/custom.ini
     networks:
       - adsmarket_network
@@ -24,10 +25,10 @@ services:
       APP_URL: http://localhost:8080
       DB_CONNECTION: mysql
       DB_HOST: adsmarket_db
-      DB_PORT: 3306
-      DB_DATABASE: adsmarket
-      DB_USERNAME: adsmarket_user
-      DB_PASSWORD: adsmarket_pass
+      DB_PORT: ${DB_PORT:-3306}
+      DB_DATABASE: ${DB_DATABASE:-adsmarket}
+      DB_USERNAME: ${DB_USERNAME:-adsmarket_user}
+      DB_PASSWORD: ${DB_PASSWORD:-adsmarket_pass}
 
   # ─── Nginx Web Server ────────────────────────────────────────────────────────
   adsmarket_nginx:
@@ -51,9 +52,9 @@ services:
     restart: unless-stopped
     environment:
       MYSQL_ROOT_PASSWORD: root_secret
-      MYSQL_DATABASE: adsmarket
-      MYSQL_USER: adsmarket_user
-      MYSQL_PASSWORD: adsmarket_pass
+      MYSQL_DATABASE: ${DB_DATABASE:-adsmarket}
+      MYSQL_USER: ${DB_USERNAME:-adsmarket_user}
+      MYSQL_PASSWORD: ${DB_PASSWORD:-adsmarket_pass}
     volumes:
       - adsmarket_db_data:/var/lib/mysql
     ports:
@@ -72,8 +73,8 @@ services:
     environment:
       PMA_HOST: adsmarket_db
       PMA_PORT: 3306
-      PMA_USER: adsmarket_user
-      PMA_PASSWORD: adsmarket_pass
+      PMA_USER: ${DB_USERNAME:-adsmarket_user}
+      PMA_PASSWORD: ${DB_PASSWORD:-adsmarket_pass}
       MYSQL_ROOT_PASSWORD: root_secret
     networks:
       - adsmarket_network
@@ -87,4 +88,6 @@ networks:
 
 volumes:
   adsmarket_db_data:
+    driver: local
+  adsmarket_vendor:
     driver: local

@@ -167,7 +167,15 @@ public function updateAdStatus(Request $request)
 
    public function create($id)
 {
-    $adId = decrypt($id);
+       if (ctype_digit((string) $id)) {
+           $adId = (int) $id;
+       } else {
+           try {
+               $adId = decrypt($id);
+           } catch (DecryptException) {
+               abort(404);
+           }
+       }
     
     // Fetch the ad details along with related images
     $ad = Ad::with('images')->findOrFail($adId);

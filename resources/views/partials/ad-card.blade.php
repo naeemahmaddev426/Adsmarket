@@ -10,7 +10,7 @@
                 }
             @endphp
             @if($firstImage && isset($firstImage->image_path))
-                <img src="{{ asset('uploads/' . $firstImage->image_path) }}"
+                <img src="{{ asset(ltrim($firstImage->image_path, '/')) }}"
                      alt="{{ $ad->title }}" loading="lazy">
             @else
                 <div class="d-flex align-items-center justify-content-center h-100 bg-light">

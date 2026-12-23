@@ -165,6 +165,7 @@ public function store(Request $request)
             'location' => 'nullable|string|max:255',
             'ad_status' => 'nullable|string|max:255',
             'deliverable' => 'nullable|string|max:255',
+            'image_path' => 'nullable|array|max:20',
             'image_path.*' => 'required|image|mimes:jpeg,png,jpg,gif,svg,jfif,webp',
         ]);
 

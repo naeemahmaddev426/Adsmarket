@@ -6,28 +6,9 @@
 <section class="hero-section">
     <div class="container">
         <div class="row align-items-center g-4">
-            <div class="col-lg-6">
+            <div class="col-lg-7">
                 <h1 class="mb-3">Find the Best <span style="color:var(--accent)">Deals</span> Near You</h1>
-                <p class="mb-4">Buy, sell, and discover thousands of ads across Pakistan. Mobiles, cars, property, and more — all in one place.</p>
-
-                {{-- Hero Search Box --}}
-                <form class="hero-search-box" action="{{ route('top.search') }}" method="GET">
-                    <input type="search" class="form-control flex-grow-1" name="q"
-                           placeholder="Search for anything…" value="{{ request('q') }}">
-                    <select class="form-select" name="category" style="max-width:160px">
-                        <option value="">All Categories</option>
-                        @isset($categories)
-                            @foreach($categories as $cat)
-                            <option value="{{ $cat->category_name }}" {{ request('category') == $cat->category_name ? 'selected' : '' }}>
-                                {{ $cat->category_name }}
-                            </option>
-                            @endforeach
-                        @endisset
-                    </select>
-                    <button type="submit">
-                        <i class="bi bi-search me-1"></i>Search
-                    </button>
-                </form>
+                <p class="mb-0">Buy, sell, and discover thousands of ads across Pakistan. Mobiles, cars, property, and more — all in one place.</p>
 
                 {{-- Quick stats --}}
                 <div class="d-flex gap-4 mt-4">
@@ -45,10 +26,28 @@
                     </div>
                 </div>
             </div>
-            <div class="col-lg-6 d-none d-lg-flex justify-content-end">
+            <div class="col-lg-5 d-none d-lg-flex justify-content-end">
                 <img src="{{ asset('assets/images/hero-illustration.svg') }}" alt="Ads Market" style="max-height:320px;filter:drop-shadow(0 20px 40px rgba(0,0,0,.25))" onerror="this.style.display='none'">
             </div>
         </div>
+
+        <form class="hero-search-box mt-4" action="{{ route('top.search') }}" method="GET">
+            <input type="search" class="form-control" name="q"
+                   placeholder="Search for anything…" value="{{ request('q') }}" aria-label="Search ads">
+            <select class="form-select" name="category" aria-label="Filter by category">
+                <option value="">All Categories</option>
+                @isset($orderedCategories)
+                    @foreach($orderedCategories as $cat)
+                    <option value="{{ $cat->category_name }}" {{ request('category') == $cat->category_name ? 'selected' : '' }}>
+                        {{ $cat->category_name }}
+                    </option>
+                    @endforeach
+                @endisset
+            </select>
+            <button type="submit" class="hero-search-submit">
+                <i class="bi bi-search me-2"></i>Search ads
+            </button>
+        </form>
     </div>
 </section>
 

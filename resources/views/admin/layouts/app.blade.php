@@ -21,7 +21,7 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
 
     <!-- AdsMarket Custom CSS -->
-    <link rel="stylesheet" href="{{ asset('assets/css/adsmarket.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/css/adsmarket.css') . '?v=' . filemtime(public_path('assets/css/adsmarket.css')) }}">
 
     @livewireStyles
     @stack('styles')
